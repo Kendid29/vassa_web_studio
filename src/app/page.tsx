@@ -56,7 +56,7 @@ const WORK_PROCESS_STEPS = [
 
 export default function HomePage() {
   const mainPackages = packages.filter((pkg) => pkg.id !== "perawatan");
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = projects.filter((project) => project.featured);
 
   return (
     <main id="main-content">
@@ -175,7 +175,7 @@ export default function HomePage() {
                 Proyek unggulan
               </h2>
               <p className="mt-2 max-w-2xl font-dm-sans text-base leading-relaxed text-charcoal">
-                Dokumentasi proyek pilihan akan ditampilkan di bagian ini.
+                Beberapa proyek pilihan yang pernah dikerjakan.
               </p>
             </div>
             {featuredProjects.length > 0 && (
