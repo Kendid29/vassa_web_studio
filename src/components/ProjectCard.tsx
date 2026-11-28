@@ -7,15 +7,16 @@ export interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const typeLabel = projectTypeLabel[project.origin];
+  const typeLabel = projectTypeLabel[project.type];
+  const imageAlt = `Tangkapan layar ${project.title} (${typeLabel})`;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-charcoal/20 bg-warm-white">
       <div className="relative aspect-[16/10] w-full border-b border-charcoal/15 bg-soft-gray">
-        {project.thumbnailSrc ? (
+        {project.image ? (
           <Image
-            src={project.thumbnailSrc}
-            alt={project.thumbnailAlt}
+            src={project.image}
+            alt={imageAlt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover"

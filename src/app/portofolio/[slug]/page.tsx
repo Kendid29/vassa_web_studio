@@ -45,7 +45,8 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const typeLabel = projectTypeLabel[project.origin];
+  const typeLabel = projectTypeLabel[project.type];
+  const imageAlt = `Tangkapan layar ${project.title} (${typeLabel})`;
 
   return (
     <main id="main-content">
@@ -79,10 +80,10 @@ export default async function ProjectDetailPage({
       <section className="bg-warm-white py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="overflow-hidden rounded-xl border border-charcoal/20 bg-soft-gray">
-            {project.thumbnailSrc ? (
+            {project.image ? (
               <Image
-                src={project.thumbnailSrc}
-                alt={project.thumbnailAlt}
+                src={project.image}
+                alt={imageAlt}
                 width={1200}
                 height={750}
                 priority
@@ -132,7 +133,7 @@ export default async function ProjectDetailPage({
                 Teknologi
               </h2>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
+                {project.technologies.map((tech) => (
                   <li
                     key={tech}
                     className="rounded-md bg-soft-gray px-3 py-1.5 font-dm-sans text-xs font-medium text-charcoal"
@@ -144,15 +145,10 @@ export default async function ProjectDetailPage({
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-10">
             <Button href="/portofolio" variant="secondary" size="sm">
               Kembali ke portofolio
             </Button>
-            {project.liveUrl && (
-              <Button href={project.liveUrl} external variant="primary" size="sm">
-                Kunjungi website
-              </Button>
-            )}
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Project, ProjectCategory } from "@/data/projects";
+import type { Project } from "@/data/projects";
 import { ProjectCard } from "./ProjectCard";
 
 export interface PortfolioGridProps {
@@ -13,9 +13,7 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
     new Set(projects.map((project) => project.category))
   );
   const showFilter = categories.length > 1;
-  const [selectedCategory, setSelectedCategory] = useState<
-    "Semua" | ProjectCategory
-  >("Semua");
+  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
 
   const filteredProjects =
     selectedCategory === "Semua"
