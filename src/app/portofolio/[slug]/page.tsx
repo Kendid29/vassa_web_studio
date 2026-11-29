@@ -47,6 +47,11 @@ export default async function ProjectDetailPage({
 
   const typeLabel = projectTypeLabel[project.type];
   const imageAlt = `Tangkapan layar ${project.title} (${typeLabel})`;
+  const validTechnologies = project.technologies.filter(
+    (tech) => tech.trim().length > 0 && !tech.includes("TODO")
+  );
+  const hasRole =
+    Boolean(project.role.trim()) && !project.role.includes("TODO");
 
   return (
     <main id="main-content">
@@ -118,32 +123,42 @@ export default async function ProjectDetailPage({
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="rounded-xl border border-charcoal/15 bg-warm-white p-6">
-              <h2 className="font-sans text-lg font-bold text-charcoal">
-                Peran
-              </h2>
-              <p className="mt-3 font-dm-sans text-sm leading-relaxed text-charcoal sm:text-base">
-                {project.role}
-              </p>
-            </div>
+          {(hasRole || validTechnologies.length > 0) && (
+            <div
+              className={`mt-8 grid grid-cols-1 gap-8 ${
+                hasRole && validTechnologies.length > 0 ? "md:grid-cols-2" : ""
+              }`}
+            >
+              {hasRole && (
+                <div className="rounded-xl border border-charcoal/15 bg-warm-white p-6">
+                  <h2 className="font-sans text-lg font-bold text-charcoal">
+                    Peran
+                  </h2>
+                  <p className="mt-3 font-dm-sans text-sm leading-relaxed text-charcoal sm:text-base">
+                    {project.role}
+                  </p>
+                </div>
+              )}
 
-            <div className="rounded-xl border border-charcoal/15 bg-warm-white p-6">
-              <h2 className="font-sans text-lg font-bold text-charcoal">
-                Teknologi
-              </h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-md bg-soft-gray px-3 py-1.5 font-dm-sans text-xs font-medium text-charcoal"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              {validTechnologies.length > 0 && (
+                <div className="rounded-xl border border-charcoal/15 bg-warm-white p-6">
+                  <h2 className="font-sans text-lg font-bold text-charcoal">
+                    Teknologi
+                  </h2>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {validTechnologies.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md bg-soft-gray px-3 py-1.5 font-dm-sans text-xs font-medium text-charcoal"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          </div>
+          )}
 
           <div className="mt-10">
             <Button href="/portofolio" variant="secondary" size="sm">

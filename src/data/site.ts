@@ -3,10 +3,10 @@ export const site = {
   tagline: "Website untuk bisnis yang ingin tumbuh",
   description:
     "VASSA Web Studio membuat website untuk UMKM dan perusahaan, dari landing page sampai company profile.",
-  url: "https://TODO-isi-domain",
-  whatsappNumber: "62TODO",
+  url: "",
+  whatsappNumber: "6289665972747",
   whatsappGreeting: "Halo VASSA, saya ingin konsultasi tentang website.",
-  email: "TODO@isi-email",
+  email: "",
   social: {
     instagram: "",
     linkedin: "",
@@ -18,5 +18,6 @@ export const site = {
 };
 
 export function whatsappLink(message = site.whatsappGreeting): string {
-  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const digits = site.whatsappNumber.replace(/\D/g, "");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

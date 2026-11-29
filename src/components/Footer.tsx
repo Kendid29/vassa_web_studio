@@ -12,6 +12,11 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const hasEmail =
+    Boolean(site.email.trim()) && !site.email.includes("TODO");
+  const hasWhatsapp =
+    Boolean(site.whatsappNumber.trim()) &&
+    !site.whatsappNumber.includes("TODO");
 
   return (
     <footer className="bg-charcoal text-warm-white [&_a:focus-visible]:outline-vassa-yellow [&_button:focus-visible]:outline-vassa-yellow">
@@ -52,16 +57,22 @@ export function Footer() {
               Kontak
             </h2>
             <dl className="mt-3 space-y-2 font-dm-sans text-sm text-soft-gray">
-              <div>
-                <dt className="inline font-medium text-warm-white">Email: </dt>
-                <dd className="inline">{site.email}</dd>
-              </div>
-              <div>
-                <dt className="inline font-medium text-warm-white">
-                  WhatsApp:{" "}
-                </dt>
-                <dd className="inline">{site.whatsappNumber}</dd>
-              </div>
+              {hasEmail && (
+                <div>
+                  <dt className="inline font-medium text-warm-white">
+                    Email:{" "}
+                  </dt>
+                  <dd className="inline">{site.email}</dd>
+                </div>
+              )}
+              {hasWhatsapp && (
+                <div>
+                  <dt className="inline font-medium text-warm-white">
+                    WhatsApp:{" "}
+                  </dt>
+                  <dd className="inline">{site.whatsappNumber}</dd>
+                </div>
+              )}
             </dl>
             <div className="mt-5">
               <WhatsAppButton
