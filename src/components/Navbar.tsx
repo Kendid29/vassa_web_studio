@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -40,9 +41,17 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center font-sans text-xl font-bold tracking-tight text-charcoal"
+          aria-label="Beranda VASSA Web Studio"
+          className="inline-flex min-h-[44px] items-center"
         >
-          VASSA
+          <Image
+            src="/logo-dark.png"
+            alt="VASSA Web Studio"
+            width={378}
+            height={249}
+            priority
+            className="h-11 w-auto sm:h-12"
+          />
         </Link>
 
         <nav

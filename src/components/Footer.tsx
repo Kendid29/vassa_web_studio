@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -25,9 +26,16 @@ export function Footer() {
           <div className="md:col-span-5">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center font-sans text-xl font-bold tracking-tight text-warm-white"
+              aria-label="Beranda VASSA Web Studio"
+              className="inline-flex min-h-[44px] items-center"
             >
-              VASSA
+              <Image
+                src="/logo-light.png"
+                alt="VASSA Web Studio"
+                width={378}
+                height={249}
+                className="h-14 w-auto"
+              />
             </Link>
             <p className="mt-3 max-w-sm font-dm-sans text-sm leading-relaxed text-soft-gray">
               {site.description}
