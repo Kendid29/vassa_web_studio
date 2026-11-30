@@ -3,7 +3,6 @@ import { formatRupiah, type Package } from "@/data/pricing";
 export interface ServiceCardProps {
   pkg: Package;
   maxFeatures?: number;
-  showIntroPrice?: boolean;
   showLimits?: boolean;
   layout?: "vertical" | "wide";
 }
@@ -11,7 +10,6 @@ export interface ServiceCardProps {
 export function ServiceCard({
   pkg,
   maxFeatures,
-  showIntroPrice = false,
   showLimits = false,
   layout = "vertical",
 }: ServiceCardProps) {
@@ -21,8 +19,7 @@ export function ServiceCard({
       : pkg.features;
 
   const isRecommended = Boolean(pkg.recommended);
-  const hasIntroPrice = showIntroPrice && pkg.introPrice !== null;
-  const periodSuffix = pkg.period ? ` ${pkg.period}` : "";
+  const periodSuffix = pkg.period ? `/${pkg.period}` : "";
 
   const cardSurfaceClass = isRecommended
     ? "border-2 border-charcoal bg-warm-white shadow-sm"
@@ -34,44 +31,26 @@ export function ServiceCard({
 
   const priceBlock = (
     <div className="mt-4 border-b border-charcoal/15 pb-4">
-      {hasIntroPrice && pkg.introPrice !== null ? (
-        <div>
+      <div>
+        {pkg.priceNote && (
           <p className="font-dm-sans text-xs font-medium text-charcoal">
-            Harga intro
+            {pkg.priceNote}
           </p>
-          <p className="font-sans text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-            {formatRupiah(pkg.introPrice)}
-            {periodSuffix && (
-              <span className="ml-1 font-dm-sans text-sm font-normal text-charcoal">
-                {periodSuffix}
-              </span>
-            )}
-          </p>
-          <p className="mt-1 font-dm-sans text-xs text-charcoal">
-            Harga normal:{" "}
-            <span className="font-medium">
-              {formatRupiah(pkg.normalPrice)}
+        )}
+        <p className="font-sans text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
+          {formatRupiah(pkg.normalPrice)}
+          {periodSuffix && (
+            <span className="ml-1 font-dm-sans text-sm font-normal text-charcoal">
               {periodSuffix}
             </span>
-          </p>
-        </div>
-      ) : (
-        <div>
-          {pkg.priceNote && (
-            <p className="font-dm-sans text-xs font-medium text-charcoal">
-              {pkg.priceNote}
-            </p>
           )}
-          <p className="font-sans text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-            {formatRupiah(pkg.normalPrice)}
-            {periodSuffix && (
-              <span className="ml-1 font-dm-sans text-sm font-normal text-charcoal">
-                {periodSuffix}
-              </span>
-            )}
+        </p>
+        {pkg.estimatedDuration && (
+          <p className="mt-1.5 font-dm-sans text-xs font-medium text-charcoal">
+            Estimasi pengerjaan: {pkg.estimatedDuration}
           </p>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 

@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { formatRupiah, packages, pricingNotes, type Package } from "@/data/pricing";
+import {
+  basicFeatureLimits,
+  domainHostingPolicy,
+  formatRupiah,
+  incidentalMaintenance,
+  packages,
+  workTerms,
+  type Package,
+} from "@/data/pricing";
 
 export const metadata: Metadata = {
   title: "Layanan",
   description:
-    "Pilihan paket pembuatan website Starter, Bisnis, Pro / Custom, serta layanan perawatan bulanan dari VASSA Web Studio.",
+    "Pilihan paket pembuatan website Starter, Bisnis, Custom Website, serta layanan perawatan website dari VASSA Web Studio.",
 };
 
 const PROCESS_STEPS = [
@@ -49,49 +57,7 @@ function PackagePrice({
   pkg: Package;
   dark?: boolean;
 }) {
-  const hasIntro = pkg.introPrice !== null;
-  const periodSuffix = pkg.period ? ` ${pkg.period}` : "";
-
-  if (hasIntro && pkg.introPrice !== null) {
-    return (
-      <div>
-        <p
-          className={`font-dm-sans text-xs font-medium ${
-            dark ? "text-soft-gray" : "text-charcoal"
-          }`}
-        >
-          Harga intro
-        </p>
-        <p
-          className={`mt-0.5 font-sans text-3xl font-bold tracking-tight ${
-            dark ? "text-vassa-yellow" : "text-charcoal"
-          }`}
-        >
-          {formatRupiah(pkg.introPrice)}
-          {periodSuffix && (
-            <span
-              className={`ml-1 font-dm-sans text-sm font-normal ${
-                dark ? "text-soft-gray" : "text-charcoal"
-              }`}
-            >
-              {periodSuffix}
-            </span>
-          )}
-        </p>
-        <p
-          className={`mt-1.5 font-dm-sans text-xs ${
-            dark ? "text-soft-gray" : "text-charcoal"
-          }`}
-        >
-          Harga normal:{" "}
-          <span className="font-medium">
-            {formatRupiah(pkg.normalPrice)}
-            {periodSuffix}
-          </span>
-        </p>
-      </div>
-    );
-  }
+  const periodSuffix = pkg.period === "per bulan" ? "/bulan" : "";
 
   return (
     <div>
@@ -112,7 +78,7 @@ function PackagePrice({
         {formatRupiah(pkg.normalPrice)}
         {periodSuffix && (
           <span
-            className={`ml-1 font-dm-sans text-sm font-normal ${
+            className={`font-dm-sans text-sm font-normal ${
               dark ? "text-soft-gray" : "text-charcoal"
             }`}
           >
@@ -120,6 +86,15 @@ function PackagePrice({
           </span>
         )}
       </p>
+      {pkg.estimatedDuration && (
+        <p
+          className={`mt-2 font-dm-sans text-xs font-medium ${
+            dark ? "text-soft-gray" : "text-charcoal"
+          }`}
+        >
+          Estimasi pengerjaan: {pkg.estimatedDuration}
+        </p>
+      )}
     </div>
   );
 }
@@ -182,13 +157,13 @@ export default function LayananPage() {
 
               const cardClasses = isRecommended
                 ? "border-2 border-charcoal bg-charcoal text-warm-white shadow-sm"
-                : pkg.id === "pro"
+                : pkg.id === "custom"
                   ? "border border-charcoal/20 bg-soft-gray/70 text-charcoal"
                   : "border border-charcoal/20 bg-warm-white text-charcoal";
 
               const limitsBoxClasses = isRecommended
                 ? "border border-warm-white/25 bg-charcoal text-soft-gray"
-                : pkg.id === "pro"
+                : pkg.id === "custom"
                   ? "border border-charcoal/15 bg-warm-white text-charcoal"
                   : "border border-charcoal/15 bg-soft-gray/70 text-charcoal";
 
@@ -225,8 +200,16 @@ export default function LayananPage() {
                       <PackagePrice pkg={pkg} dark={isRecommended} />
                     </div>
 
+                    <p
+                      className={`mt-5 font-dm-sans text-sm leading-relaxed ${
+                        isRecommended ? "text-soft-gray" : "text-charcoal"
+                      }`}
+                    >
+                      {pkg.description}
+                    </p>
+
                     <ul
-                      className={`mt-6 space-y-3 font-dm-sans text-sm leading-relaxed ${
+                      className={`mt-5 space-y-3 font-dm-sans text-sm leading-relaxed ${
                         isRecommended ? "text-soft-gray" : "text-charcoal"
                       }`}
                     >
@@ -251,7 +234,7 @@ export default function LayananPage() {
                           isRecommended ? "text-warm-white" : "text-charcoal"
                         }`}
                       >
-                        Batasan dan ketentuan
+                        Catatan
                       </p>
                       <ul className="mt-2 space-y-1.5 font-dm-sans text-xs leading-relaxed">
                         {pkg.limits.map((limit) => (
@@ -275,70 +258,186 @@ export default function LayananPage() {
             })}
           </div>
 
-          {maintenancePackage && (
-            <article className="mt-8 rounded-2xl border border-charcoal/25 bg-soft-gray/70 p-6 sm:p-8">
+          <div className="mt-14 border-t border-charcoal/15 pt-12">
+            <div className="rounded-2xl border border-charcoal/20 bg-soft-gray/60 p-6 sm:p-8">
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-                <div className="lg:col-span-4 lg:border-r lg:border-charcoal/15 lg:pr-6">
+                <div className="lg:col-span-5">
                   <h3 className="font-sans text-2xl font-bold text-charcoal">
-                    {maintenancePackage.name}
+                    Domain dan Hosting
                   </h3>
-                  <div className="mt-4">
-                    <PackagePrice pkg={maintenancePackage} />
-                  </div>
+                  <p className="mt-3 font-dm-sans text-sm leading-relaxed text-charcoal sm:text-base">
+                    {domainHostingPolicy.summary}
+                  </p>
                 </div>
 
-                <div className="lg:col-span-3">
-                  <ul className="space-y-2.5 font-dm-sans text-sm leading-relaxed text-charcoal">
-                    {maintenancePackage.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
+                <div className="lg:col-span-7">
+                  <p className="font-dm-sans text-xs font-semibold text-charcoal">
+                    Rincian
+                  </p>
+                  <ul className="mt-3 space-y-2.5 font-dm-sans text-sm leading-relaxed text-charcoal">
+                    {domainHostingPolicy.details.map((detail) => (
+                      <li key={detail} className="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
                           className="mt-2 h-1.5 w-1.5 shrink-0 bg-charcoal"
                         />
-                        <span>{feature}</span>
+                        <span>{detail}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
+              </div>
+            </div>
 
-                <div className="lg:col-span-5">
-                  <div className="rounded-xl border border-charcoal/15 bg-warm-white p-4">
-                    <p className="font-dm-sans text-xs font-semibold text-charcoal">
-                      Batasan dan ketentuan
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-charcoal/20 bg-warm-white p-6 sm:p-8">
+                <h3 className="font-sans text-xl font-bold text-charcoal">
+                  Fitur Dasar dan Batasan
+                </h3>
+                <ul className="mt-4 space-y-2.5 font-dm-sans text-sm leading-relaxed text-charcoal">
+                  {basicFeatureLimits.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-charcoal"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-charcoal/20 bg-warm-white p-6 sm:p-8">
+                <h3 className="font-sans text-xl font-bold text-charcoal">
+                  Ketentuan Pengerjaan
+                </h3>
+                <ul className="mt-4 space-y-2.5 font-dm-sans text-sm leading-relaxed text-charcoal">
+                  {workTerms.map((term) => (
+                    <li key={term} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-charcoal"
+                      />
+                      <span>{term}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-14 border-t border-charcoal/15 pt-12">
+            <h3 className="font-sans text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
+              Perawatan Website (Opsional)
+            </h3>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+              {maintenancePackage && (
+                <article className="flex flex-col justify-between rounded-2xl border border-charcoal/25 bg-soft-gray/70 p-6 sm:p-8 lg:col-span-7">
+                  <div>
+                    <div className="border-b border-charcoal/15 pb-5">
+                      <h4 className="font-sans text-2xl font-bold text-charcoal">
+                        {maintenancePackage.name}
+                      </h4>
+                      <div className="mt-3">
+                        <PackagePrice pkg={maintenancePackage} />
+                      </div>
+                      <p className="mt-3 font-dm-sans text-sm leading-relaxed text-charcoal">
+                        {maintenancePackage.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                      <div>
+                        <p className="font-dm-sans text-xs font-semibold text-charcoal">
+                          Termasuk
+                        </p>
+                        <ul className="mt-3 space-y-2 font-dm-sans text-sm leading-relaxed text-charcoal">
+                          {maintenancePackage.features.map((feature) => (
+                            <li
+                              key={feature}
+                              className="flex items-start gap-2.5"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 bg-charcoal"
+                              />
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <p className="font-dm-sans text-xs font-semibold text-charcoal">
+                          Tidak termasuk
+                        </p>
+                        <ul className="mt-3 space-y-2 font-dm-sans text-sm leading-relaxed text-charcoal">
+                          {maintenancePackage.limits.map((limit) => (
+                            <li key={limit} className="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 bg-charcoal"
+                              />
+                              <span>{limit}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  {maintenancePackage.notes &&
+                    maintenancePackage.notes.length > 0 && (
+                      <div className="mt-6 space-y-2 rounded-xl border border-charcoal/15 bg-warm-white p-4 font-dm-sans text-xs leading-relaxed text-charcoal">
+                        {maintenancePackage.notes.map((note) => (
+                          <p key={note}>{note}</p>
+                        ))}
+                      </div>
+                    )}
+                </article>
+              )}
+
+              <article className="flex flex-col justify-between rounded-2xl border border-charcoal/20 bg-warm-white p-6 sm:p-8 lg:col-span-5">
+                <div>
+                  <div className="border-b border-charcoal/15 pb-5">
+                    <h4 className="font-sans text-2xl font-bold text-charcoal">
+                      {incidentalMaintenance.name}
+                    </h4>
+                    <div className="mt-3">
+                      <p className="font-dm-sans text-xs font-medium text-charcoal">
+                        {incidentalMaintenance.priceNote}
+                      </p>
+                      <p className="mt-0.5 font-sans text-3xl font-bold tracking-tight text-charcoal">
+                        {formatRupiah(incidentalMaintenance.normalPrice)}
+                        <span className="ml-1.5 font-dm-sans text-sm font-normal text-charcoal">
+                          {incidentalMaintenance.unitNote}
+                        </span>
+                      </p>
+                    </div>
+                    <p className="mt-3 font-dm-sans text-sm leading-relaxed text-charcoal">
+                      {incidentalMaintenance.description}
                     </p>
-                    <ul className="mt-2 space-y-1.5 font-dm-sans text-xs leading-relaxed text-charcoal">
-                      {maintenancePackage.limits.map((limit) => (
-                        <li key={limit} className="flex items-start gap-2">
+                  </div>
+
+                  <div className="mt-6">
+                    <p className="font-dm-sans text-xs font-semibold text-charcoal">
+                      Ketentuan
+                    </p>
+                    <ul className="mt-3 space-y-2.5 font-dm-sans text-sm leading-relaxed text-charcoal">
+                      {incidentalMaintenance.terms.map((term) => (
+                        <li key={term} className="flex items-start gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 h-1 w-1 shrink-0 bg-charcoal"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-charcoal"
                           />
-                          <span>{limit}</span>
+                          <span>{term}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
-              </div>
-            </article>
-          )}
-
-          <div className="mt-10 border-y border-charcoal/15 py-6">
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-baseline">
-              <h3 className="font-sans text-base font-bold text-charcoal lg:col-span-4">
-                Catatan penting
-              </h3>
-              <ul className="grid grid-cols-1 gap-4 font-dm-sans text-sm leading-relaxed text-charcoal md:grid-cols-2 lg:col-span-8">
-                {pricingNotes.map((note) => (
-                  <li key={note} className="flex items-start gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-charcoal"
-                    />
-                    <span>{note}</span>
-                  </li>
-                ))}
-              </ul>
+              </article>
             </div>
           </div>
         </div>
