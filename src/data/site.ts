@@ -3,7 +3,7 @@ export const site = {
   tagline: "Website untuk bisnis yang ingin tumbuh",
   description:
     "VASSA Web Studio membuat website untuk UMKM dan perusahaan, dari landing page sampai company profile.",
-  url: "",
+  url: "https://www.vassa.web.id",
   whatsappNumber: "6289665972747",
   whatsappGreeting: "Halo VASSA, saya ingin konsultasi tentang website.",
   email: "",

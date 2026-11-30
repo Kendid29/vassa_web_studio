@@ -20,11 +20,15 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: site.name,
     template: "%s | VASSA",
   },
   description: site.description,
+  verification: {
+    google: "-6GNco40mTS0JbO1-i5MXhwOdYMCoQsE3p8zd491a08",
+  },
 };
 
 export default function RootLayout({
