@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { packages } from "@/data/pricing";
+import { incidentalMaintenance, packages } from "@/data/pricing";
 import { site, whatsappLink } from "@/data/site";
 import { getButtonClasses } from "./Button";
 
 const SERVICE_OPTIONS = [
   ...packages.map((pkg) => pkg.name),
+  incidentalMaintenance.name,
   "Belum yakin / Konsultasi awal",
 ] as const;
 
