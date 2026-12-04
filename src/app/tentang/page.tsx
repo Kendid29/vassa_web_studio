@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { TeamCard } from "@/components/TeamCard";
+import { TeamReveal } from "@/components/TeamReveal";
+import { studioStory, teamIntro } from "@/data/about";
+import { teamMembers } from "@/data/team";
 
 export const metadata: Metadata = {
   title: "Tentang",
@@ -49,36 +53,28 @@ export default function TentangPage() {
       <section className="bg-warm-white py-14 sm:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
+
             <h2 className="font-sans text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
-              Cerita singkat
+              {studioStory.heading}
             </h2>
+
             <div className="mt-6 rounded-2xl border border-charcoal/20 bg-soft-gray p-6 sm:p-8">
               <div className="border-b border-charcoal/15 pb-4">
                 <p className="font-sans text-xl font-bold text-charcoal">
-                  Hadid Rayyan Nandana
+                  {studioStory.name}
                 </p>
                 <p className="mt-1 font-dm-sans text-sm font-medium text-charcoal">
-                  Freelancer Web Developer dan Founder VASSA Web Studio.
+                  {studioStory.tagline}
                 </p>
               </div>
+
               <div className="mt-4 space-y-4 font-dm-sans text-base leading-relaxed text-charcoal">
-                <p>
-                  Saya Hadid Rayyan Nandana, seorang freelancer web developer dan
-                  founder VASSA Web Studio. Saya membangun VASSA untuk membantu
-                  bisnis dan individu menghadirkan kebutuhan digital mereka
-                  melalui website yang dirancang dengan jelas, fungsional, dan
-                  sesuai tujuan.
-                </p>
-                <p>
-                  Saat ini, saya menangani pengembangan website secara
-                  full-stack, mulai dari membangun antarmuka hingga mengembangkan
-                  sisi sistem yang mendukungnya. Ke depannya, saya ingin
-                  mengembangkan VASSA menjadi studio web yang lebih besar dan
-                  bekerja bersama tim untuk menghadirkan solusi digital yang
-                  semakin baik.
-                </p>
+                {studioStory.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </div>
+
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
@@ -113,6 +109,44 @@ export default function TentangPage() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Our Team Section */}
+      <section
+        id="our-team"
+        aria-labelledby="our-team-heading"
+        className="border-t border-charcoal/15 bg-soft-gray py-16 sm:py-24"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+
+          {/* Section Heading */}
+          <TeamReveal className="max-w-2xl">
+            <p className="font-dm-sans text-xs font-bold uppercase tracking-[0.2em] text-charcoal/70">
+              {teamIntro.label}
+            </p>
+
+            <h2
+              id="our-team-heading"
+              className="mt-3 font-sans text-3xl font-bold tracking-tight text-charcoal sm:text-4xl"
+            >
+              {teamIntro.heading}
+            </h2>
+
+            <p className="mt-4 font-dm-sans text-base leading-relaxed text-charcoal sm:text-lg">
+              {teamIntro.description}
+            </p>
+          </TeamReveal>
+
+          {/* Team Members */}
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+            {teamMembers.map((member, index) => (
+              <TeamReveal key={member.id} delay={index * 140}>
+                <TeamCard member={member} />
+              </TeamReveal>
+            ))}
+          </div>
+
         </div>
       </section>
 
